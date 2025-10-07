@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Iracelma, aceita namorar comigo?</title>
+    <meta property="og:title" content="Iracelma, aceita namorar comigo?" />
+    <meta property="og:description" content="Uma surpresa especial te espera ❤" />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://example.com/love-heart.jpg" />
+    <style>
+        :root {
+            --bg: #0b1020;
+            --card: #0f1724;
+            --accent: #ff6fa3;
+            --accent2: #ff3b5c;
+            --glass: rgba(255, 255, 255, 0.06);
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial
+        }
+
+        body {
+            background: linear-gradient(180deg, #071021 0%, #0b1326 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            transition: background 800ms ease;
+        }
+
+        .stage {
+            width: 100%;
+            max-width: 920px;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            border-radius: 18px;
+            padding: 36px;
+            box-shadow: 0 12px 40px rgba(2, 6, 23, 0.6);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            text-align: center
+        }
+
+        h1 {
+            margin: 8px 0 6px;
+            color: whitesmoke;
+            font-size: 28px;
+            letter-spacing: 0.2px
+        }
+
+        p.lead {
+            margin: 0 0 22px;
+            color: #cbd5e1
+        }
+
+        .card {
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0.01));
+            padding: 28px;
+            border-radius: 14px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            display: inline-block
+        }
+
+        .buttons {
+            display: flex;
+            gap: 16px;
+            justify-content: center;
+            margin-top: 18px
+        }
+
+        button {
+            cursor: pointer;
+            padding: 12px 22px;
+            border-radius: 12px;
+            border: 0;
+            font-weight: 700;
+            font-size: 16px;
+            backdrop-filter: blur(6px);
+            box-shadow: 0 8px 30px rgba(2, 6, 23, 0.6);
+            transition: transform 160ms cubic-bezier(.2, .9, .3, 1);
+        }
+
+        button:active {
+            transform: translateY(2px)
+        }
+
+        .btn-no {
+            background: #111;
+            color: #ddd;
+            border: 1px solid rgba(255, 255, 255, 0.03)
+        }
+
+        .btn-yes {
+            background: linear-gradient(90deg, var(--accent), var(--accent2));
+            color: white
+        }
+
+        .note {
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%) translateY(40px);
+            bottom: 30px;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            padding: 14px 20px;
+            border-radius: 12px;
+            opacity: 0;
+            pointer-events: none;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            backdrop-filter: blur(6px)
+        }
+
+        .note.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0)
+        }
+
+        .hearts {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            overflow: hidden
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 28px;
+            opacity: 0;
+            animation: floatUp 2200ms linear forwards
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(20px) scale(.6);
+                opacity: 0
+            }
+
+            10% {
+                opacity: 1
+            }
+
+            100% {
+                transform: translateY(-420px) scale(1.2);
+                opacity: 0
+            }
+        }
+
+        .glow {
+            animation: glowPulse 1200ms ease-in-out infinite alternate
+        }
+
+        @keyframes glowPulse {
+            from {
+                box-shadow: 0 8px 40px rgba(255, 111, 163, 0.14), inset 0 2px 12px rgba(255, 255, 255, 0.02)
+            }
+
+            to {
+                box-shadow: 0 18px 80px rgba(255, 59, 92, 0.22), inset 0 4px 18px rgba(255, 255, 255, 0.03)
+            }
+        }
+
+        .blackout {
+            background: #000 !important;
+            color: #111
+        }
+
+        .broken-heart {
+            font-size: 72px;
+            opacity: .12
+        }
+
+        .love-card {
+            display: inline-block;
+            padding: 20px 28px;
+            border-radius: 16px;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.04), rgba(255, 255, 255, 0.02));
+            border: 1px solid rgba(255, 255, 255, 0.04)
+        }
+
+        @media (max-width:520px) {
+            h1 {
+                font-size: 22px
+            }
+
+            .card {
+                padding: 18px
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="stage" id="stage">
+        <div class="card" id="card">
+            <div style="font-size:46px; margin-bottom:8px">💖</div>
+            <h1>Iracelma, aceita namorar comigo?</h1>
+            <p class="lead">Sei que é direto, mas quem não arrisca não petisca. Responde com sinceridade ❤</p>
+            <div class="buttons">
+                <button class="btn-no" id="noBtn">Não</button>
+                <button class="btn-yes" id="yesBtn">Sim</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="hearts" id="hearts"></div>
+    <div class="note" id="note"></div>
+
+    <script>
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const body = document.body;
+        const stage = document.getElementById('stage');
+        const card = document.getElementById('card');
+        const hearts = document.getElementById('hearts');
+        const note = document.getElementById('note');
+
+        if ('Notification' in window) {
+            if (Notification.permission === 'default') {
+                Notification.requestPermission();
+            }
+        }
+
+        function showNote(text, timeout = 3500) {
+            note.textContent = text;
+            note.classList.add('show');
+            clearTimeout(note._t);
+            note._t = setTimeout(() => note.classList.remove('show'), timeout);
+        }
+
+        function notifyLocal(title, body) {
+            try {
+                const audio = new Audio();
+                audio.src = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAESsAACJWAAACABAAZGF0YQAAAAA=";
+                audio.play().catch(() => { });
+            } catch (e) { }
+
+            if (Notification && Notification.permission === 'granted') {
+                new Notification(title, { body });
+            } else {
+                showNote(body, 5000);
+            }
+        }
+
+        function makeHeart(x, y) {
+            const e = document.createElement('div');
+            e.className = 'heart';
+            e.style.left = (x - 12) + 'px';
+            e.style.top = (y - 12) + 'px';
+            const heartChars = ['❤', '💗', '💖', '💕', '💘'];
+            e.textContent = heartChars[Math.floor(Math.random() * heartChars.length)];
+            e.style.fontSize = (18 + Math.floor(Math.random() * 28)) + 'px';
+            hearts.appendChild(e);
+            setTimeout(() => e.remove(), 2400);
+        }
+
+        yesBtn.addEventListener('click', () => {
+            body.style.background = 'radial-gradient(circle at 20% 30%, #fff0f6 0%, #ffeef3 8%, #ffecf0 12%, #ffdbeb 20%, #fff 60%), linear-gradient(180deg, #ffecf3 0%, #fff7fa 100%)';
+            card.classList.add('glow');
+            stage.style.transition = 'transform 900ms ease, filter 900ms ease';
+            stage.style.transform = 'translateY(-6px) scale(1.01)';
+            card.innerHTML = `
+        <div class="love-card">
+          <div style="font-size:56px;line-height:0">💞</div>
+          <h2 style="margin:6px 0 8px;color:#6b0b3a">Sim!</h2>
+          <p style="margin:0 0 12px;color:#6b0b3a;opacity:.9">Te amo, Iracelma — obrigado por me fazer a pessoa mais feliz hoje.</p>
+        </div>`;
+
+            let bursts = 0;
+            const burstInterval = setInterval(() => {
+                bursts++;
+                for (let i = 0; i < 6; i++) {
+                    const x = window.innerWidth * Math.random();
+                    const y = window.innerHeight * (0.8 + Math.random() * 0.2);
+                    makeHeart(x, y);
+                }
+                if (bursts > 10) clearInterval(burstInterval);
+            }, 180);
+
+            showNote('Te amo, Iracelma ❤', 5000);
+            notifyLocal('Iracelma disse SIM!', 'Ela aceitou namorar contigo ❤');
+
+            setTimeout(() => {
+                const sub = document.createElement('div');
+                sub.style.marginTop = '16px';
+                sub.style.color = '#8b2a4a';
+                sub.style.fontWeight = '700';
+                sub.style.fontSize = '18px';
+                sub.textContent = '🌹 Com todo o carinho do mundo.';
+                document.querySelector('.stage').appendChild(sub);
+            }, 700);
+        });
+
+        noBtn.addEventListener('click', () => {
+            body.classList.add('blackout');
+            body.style.background = '#000';
+            stage.style.transition = 'filter 600ms ease, transform 600ms ease';
+            stage.style.transform = 'scale(.995)';
+            card.innerHTML = `
+        <div style="padding:18px;border-radius:12px">
+          <div class="broken-heart">💔</div>
+          <h2 style="color:#ddd;margin:6px 0 2px">Oh...</h2>
+          <p style="color:#bbb;margin:0 0 8px;">Tudo bem — obrigado por ser honesta. O coração fica triste, mas respeita.</p>
+        </div>`;
+            showNote('Erro no coração 💔', 4500);
+            document.body.animate([
+                { filter: 'brightness(1)' }, { filter: 'brightness(.2)' }, { filter: 'brightness(0)' }
+            ], { duration: 900, iterations: 1, easing: 'ease-in' });
+        });
+
+        noBtn.addEventListener('mouseenter', () => {
+            noBtn.style.transform = 'translateY(-3px) translateX(-8px)';
+        });
+        noBtn.addEventListener('mouseleave', () => { noBtn.style.transform = 'translateY(0)'; });
+
+        document.addEventListener('click', (ev) => {
+            if (ev.target.closest('.btn-yes') || ev.target.closest('.love-card') || ev.target.closest('#yesBtn')) return;
+            if (Math.random() < 0.06) makeHeart(ev.clientX, ev.clientY);
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'y' || e.key === 'Y') yesBtn.click();
+            if (e.key === 'n' || e.key === 'N') noBtn.click();
+        });
+    </script>
+</body>
+
+</html>
